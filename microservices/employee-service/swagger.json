@@ -1,0 +1,189 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "API for managing employee information",
+    "title": "Employee Service API",
+    "contact": {
+      "name": "Employee Service Team",
+      "email": "employee-team@company.com"
+    },
+    "version": "1.0"
+  },
+  "host": "localhost:8001",
+  "basePath": "/api/v1",
+  "paths": {
+    "/employees": {
+      "get": {
+        "description": "Get a list of all employees with optional filtering",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "tags": ["employees"],
+        "summary": "List all employees",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Filter by department",
+            "name": "department",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Employee"
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "description": "Add a new employee to the system",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "tags": ["employees"],
+        "summary": "Create a new employee",
+        "parameters": [
+          {
+            "description": "Employee information",
+            "name": "employee",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Employee"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "schema": {
+              "$ref": "#/definitions/Employee"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/employees/{id}": {
+      "get": {
+        "description": "Retrieve detailed information about a specific employee",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "tags": ["employees"],
+        "summary": "Get employee by ID",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Employee ID",
+            "name": "id",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Employee"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/employees/{id}/contact": {
+      "get": {
+        "description": "Retrieve only contact details of an employee",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "tags": ["employees"],
+        "summary": "Get employee contact information",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Employee ID",
+            "name": "id",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Employee": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "example": "emp-001"
+        },
+        "first_name": {
+          "type": "string",
+          "example": "John"
+        },
+        "last_name": {
+          "type": "string",
+          "example": "Doe"
+        },
+        "email": {
+          "type": "string",
+          "example": "john.doe@company.com"
+        },
+        "department": {
+          "type": "string",
+          "example": "Engineering"
+        },
+        "position": {
+          "type": "string",
+          "example": "Senior Developer"
+        },
+        "salary": {
+          "type": "integer",
+          "example": 85000
+        }
+      }
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

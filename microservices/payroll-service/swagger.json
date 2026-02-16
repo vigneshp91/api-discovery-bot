@@ -1,0 +1,257 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "API for managing payroll, salary, and compensation information",
+    "title": "Payroll Service API",
+    "contact": {
+      "name": "Payroll Service Team",
+      "email": "payroll-team@company.com"
+    },
+    "version": "1.0"
+  },
+  "host": "localhost:8003",
+  "basePath": "/api/v1",
+  "paths": {
+    "/payroll": {
+      "get": {
+        "description": "Retrieve payroll details for a specific employee",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "tags": ["payroll"],
+        "summary": "Get payroll information",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Employee ID",
+            "name": "employeeId",
+            "in": "query",
+            "required": true
+          },
+          {
+            "type": "string",
+            "description": "Pay period (YYYY-MM)",
+            "name": "period",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Payroll"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/payroll/{employeeId}/paystub/{period}": {
+      "get": {
+        "description": "Retrieve detailed pay stub for an employee's pay period",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "tags": ["payroll"],
+        "summary": "Get pay stub",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Employee ID",
+            "name": "employeeId",
+            "in": "path",
+            "required": true
+          },
+          {
+            "type": "string",
+            "description": "Pay period (YYYY-MM)",
+            "name": "period",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PayStub"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/payroll/{employeeId}/salary-history": {
+      "get": {
+        "description": "Retrieve the complete salary history for an employee",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "tags": ["payroll"],
+        "summary": "Get salary history",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Employee ID",
+            "name": "employeeId",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/SalaryHistory"
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/payroll/{employeeId}/calculate-bonus": {
+      "get": {
+        "description": "Calculate bonus amount for an employee based on performance",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "tags": ["payroll"],
+        "summary": "Calculate bonus",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Employee ID",
+            "name": "employeeId",
+            "in": "path",
+            "required": true
+          },
+          {
+            "type": "number",
+            "description": "Performance score (0-100)",
+            "name": "performanceScore",
+            "in": "query",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Payroll": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "example": "pay-001"
+        },
+        "employee_id": {
+          "type": "string",
+          "example": "emp-001"
+        },
+        "base_salary": {
+          "type": "integer",
+          "example": 85000
+        },
+        "bonus": {
+          "type": "integer",
+          "example": 10000
+        },
+        "deductions": {
+          "type": "integer",
+          "example": 15000
+        },
+        "net_pay": {
+          "type": "integer",
+          "example": 80000
+        },
+        "pay_period": {
+          "type": "string",
+          "example": "2024-01"
+        }
+      }
+    },
+    "PayStub": {
+      "type": "object",
+      "properties": {
+        "employee_id": {
+          "type": "string"
+        },
+        "pay_period": {
+          "type": "string"
+        },
+        "gross_pay": {
+          "type": "integer"
+        },
+        "tax_deductions": {
+          "type": "integer"
+        },
+        "net_pay": {
+          "type": "integer"
+        },
+        "payment_date": {
+          "type": "string"
+        }
+      }
+    },
+    "SalaryHistory": {
+      "type": "object",
+      "properties": {
+        "employee_id": {
+          "type": "string"
+        },
+        "effective_date": {
+          "type": "string"
+        },
+        "previous_salary": {
+          "type": "integer"
+        },
+        "new_salary": {
+          "type": "integer"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

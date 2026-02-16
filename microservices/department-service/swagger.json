@@ -1,0 +1,194 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "API for managing department information and organizational structure",
+    "title": "Department Service API",
+    "contact": {
+      "name": "Department Service Team",
+      "email": "department-team@company.com"
+    },
+    "version": "1.0"
+  },
+  "host": "localhost:8002",
+  "basePath": "/api/v1",
+  "paths": {
+    "/departments": {
+      "get": {
+        "description": "Get a list of all departments in the organization",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "tags": ["departments"],
+        "summary": "List all departments",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Department"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/departments/{id}": {
+      "get": {
+        "description": "Retrieve detailed information about a specific department",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "tags": ["departments"],
+        "summary": "Get department by ID",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Department ID",
+            "name": "id",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Department"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/departments/{id}/stats": {
+      "get": {
+        "description": "Retrieve statistics and metrics for a department",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "tags": ["departments"],
+        "summary": "Get department statistics",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Department ID",
+            "name": "id",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/DepartmentStats"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/departments/{id}/employees": {
+      "get": {
+        "description": "List all employees belonging to a specific department",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "tags": ["departments"],
+        "summary": "Get employees in a department",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Department ID",
+            "name": "id",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Department": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "example": "dept-001"
+        },
+        "name": {
+          "type": "string",
+          "example": "Engineering"
+        },
+        "description": {
+          "type": "string",
+          "example": "Software development and infrastructure"
+        },
+        "manager": {
+          "type": "string",
+          "example": "emp-005"
+        },
+        "budget": {
+          "type": "integer",
+          "example": 2000000
+        },
+        "location": {
+          "type": "string",
+          "example": "San Francisco"
+        }
+      }
+    },
+    "DepartmentStats": {
+      "type": "object",
+      "properties": {
+        "department_id": {
+          "type": "string"
+        },
+        "employee_count": {
+          "type": "integer"
+        },
+        "average_salary": {
+          "type": "integer"
+        },
+        "open_positions": {
+          "type": "integer"
+        }
+      }
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
