@@ -30,76 +30,24 @@ This POC consists of:
 
 ## Setup
 
-### Option 1: Web UI (Recommended)
-
-```bash
-# 1. Set your API key
 export ANTHROPIC_API_KEY="your-api-key-here"
 
-# 2. Setup and start
-cd web-ui
-./setup.sh
-./start-web-ui.sh
+
+### Start Backend
+```bash
+cd  web-ui/backend
+go run main.go
+```
+
+### Start UI
+
+```bash
+cd web-ui/frontend
+npm run dev
 
 # 3. Open browser
 # Navigate to http://localhost:3000
 ```
-
-### Option 2: Command Line Agent
-
-```bash
-export ANTHROPIC_API_KEY="your-api-key-here"
-```
-
-### 2. Install Dependencies
-
-```bash
-# For the agent
-cd agent
-go mod download
-cd ..
-```
-
-### 3. Run the Services (Optional)
-
-The microservices are not required to be running since the agent reads from swagger.json files.
-However, if you want to test the actual APIs:
-
-```bash
-# Terminal 1 - Employee Service
-cd microservices/employee-service
-go mod init employee-service
-go get github.com/gorilla/mux
-go get github.com/swaggo/http-swagger
-go run main.go
-
-# Terminal 2 - Department Service
-cd microservices/department-service
-go mod init department-service
-go get github.com/gorilla/mux
-go get github.com/swaggo/http-swagger
-go run main.go
-
-# Terminal 3 - Payroll Service
-cd microservices/payroll-service
-go mod init payroll-service
-go get github.com/gorilla/mux
-go get github.com/swaggo/http-swagger
-go run main.go
-```
-
-### 4. Run the AI Agent
-
-```bash
-cd agent
-go run main.go
-```
-
-## Usage
-
-### Web UI (Recommended)
-
-After starting with `./start-web-ui.sh`, open **http://localhost:3000** in your browser:
 
 **Features:**
 - 💬 Modern chat interface with real-time responses
@@ -285,7 +233,6 @@ curl http://localhost:8003/api/v1/payroll/emp-001/salary-history
 
 ## Future Enhancements
 
-- [ ] Web UI for the chatbot
 - [ ] Real-time API health checks
 - [ ] API usage examples with code snippets
 - [ ] Integration with API gateway
